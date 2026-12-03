@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
+import { useCarrito } from './CarritoContext';
 
 export default function Navbar() {
     const { usuario, logout } = useAuth();
+    const { cantidadTotal } = useCarrito();
     const navigate = useNavigate();
 
     if (!usuario) {
@@ -22,7 +24,11 @@ export default function Navbar() {
                 {usuario.rol === 'cliente' && (
                     <>
                         <Link to="/catalogo">Catálogo</Link>
-                        <Link to="/carrito">Carrito</Link>
+
+                        <Link to="/carrito">
+                            Carrito ({cantidadTotal})
+                        </Link>
+
                         <Link to="/mis-pedidos">Mis pedidos</Link>
                     </>
                 )}

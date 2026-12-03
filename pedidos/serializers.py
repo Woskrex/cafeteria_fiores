@@ -34,6 +34,11 @@ class ProductoSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class DetallePedidoSerializer(serializers.ModelSerializer):
+    producto_nombre = serializers.CharField(
+        source='producto.nombre',
+        read_only=True
+    )
+
     class Meta:
         model = DetallePedido
         fields = '__all__'
@@ -41,6 +46,15 @@ class DetallePedidoSerializer(serializers.ModelSerializer):
 
 class PedidoSerializer(serializers.ModelSerializer):
     detalles = DetallePedidoSerializer(many=True, read_only=True)
+
+    cliente_nombre = serializers.CharField(
+        source='cliente.username',
+        read_only=True
+    )
+
+    class Meta:
+        model = Pedido
+        fields = '__all__'
 
     class Meta:
         model = Pedido
