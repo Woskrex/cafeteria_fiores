@@ -43,7 +43,7 @@ productos = [
 ]
 
 for i, (nombre, categoria, precio) in enumerate(productos, start=1):
-    Producto.objects.update_or_create(
+    Producto.objects.get_or_create(
         codigo=f'CAF-{i:03d}',
         defaults={
             'nombre': nombre,
@@ -59,10 +59,12 @@ for nombre, encargado in [
     ('cliente1', False),
     ('cliente2', False),
 ]:
-    usuario, _ = User.objects.get_or_create(username=nombre)
-    usuario.is_staff = encargado
-    usuario.set_password('Prueba2026!')
-    usuario.save()
+    usuario, creado = User.objects.get_or_create(username=nombre)
+
+    if creado:
+        usuario.is_staff = encargado
+        usuario.set_password(os.environ['DEMO_PASSWORD'])
+        usuario.save()
 
     if encargado:
         permisos = Permission.objects.filter(
