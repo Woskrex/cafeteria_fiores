@@ -1,0 +1,49 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+
+export default function Navbar() {
+    const { usuario, logout } = useAuth();
+    const navigate = useNavigate();
+
+    if (!usuario) {
+        return null;
+    }
+
+    function cerrarSesion() {
+        logout();
+        navigate('/login');
+    }
+
+    return (
+        <nav className="navbar">
+            <h2>Cafetería Fiores</h2>
+
+            <div className="nav-links">
+                {usuario.rol === 'cliente' && (
+                    <>
+                        <Link to="/catalogo">Catálogo</Link>
+                        <Link to="/carrito">Carrito</Link>
+                        <Link to="/mis-pedidos">Mis pedidos</Link>
+                    </>
+                )}
+
+                {usuario.rol === 'encargado' && (
+                    <>
+                        <Link to="/encargado">Productos</Link>
+                        <Link to="/encargado/pedidos">Pedidos</Link>
+                    </>
+                )}
+            </div>
+
+            <div className="nav-usuario">
+                <span>
+                    {usuario.username} ({usuario.rol})
+                </span>
+
+                <button onClick={cerrarSesion}>
+                    Cerrar sesión
+                </button>
+            </div>
+        </nav>
+    );
+}
