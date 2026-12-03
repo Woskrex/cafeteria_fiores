@@ -1,94 +1,345 @@
 # Cafetería Fiores
 
-Proyecto Django para una cafetería de INACAP. Permite que los clientes consulten productos y, una vez completadas todas las funcionalidades, realicen pedidos para retiro.
+Proyecto desarrollado para la Evaluación Sumativa 04
+de Back End en INACAP.
 
-## Tecnologías
+El sistema permite consultar productos, realizar pedidos
+para retiro, gestionar el catálogo y administrar los
+estados de los pedidos.
 
-- Python y Django
-- SQLite para desarrollo
-- HTML y plantillas de Django
-- Git y GitHub
-- python-dotenv para variables de entorno
+El proyecto reutiliza la aplicación Django de la evaluación
+anterior, adaptándola a una arquitectura con una API REST
+y un frontend independiente desarrollado en React.
 
-## Instalación y ejecución en Windows (PowerShell)
+## Aplicación publicada
 
-1. Clona el repositorio y abre la carpeta que contiene `manage.py`.
-2. Crea y activa un entorno virtual:
+- Frontend:
+  https://cafeteria-fiores-nine.vercel.app
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+- Backend API:
+  https://cafeteria-fiores-api-876y.onrender.com/api/
 
-3. Instala las dependencias:
+- Repositorio:
+  https://github.com/Woskrex/cafeteria_fiores
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
+## Tecnologías utilizadas
 
-4. Crea .env a partir de .env.example y asigna una SECRET_KEY propia. Para desarrollo local, configura `DEBUG=True`. No publiques .env
-5. Crea las tablas:
+### Backend
 
-   powershell
-   python manage.py migrate
-   
+- Python 3.12.3
+- Django
+- Django REST Framework
+- Simple JWT
+- Django CORS Headers
+- Gunicorn
+- WhiteNoise
+- Psycopg
+- python-dotenv
 
-6. Carga los datos de prueba y crea los usuarios:
+### Frontend
 
-   powershell
-   python seed_rf01.py
+- React
+- Vite
+- Axios
+- React Router DOM
+- HTML y CSS
 
+### Base de datos
 
-   El script crea o actualiza cuatro categorías, veinte productos y tres usuarios, y genera `pedidos/fixtures/datos_prueba.json`. Alternativamente, el fixture JSON puede cargar las categorías y productos con `python manage.py loaddata datos_prueba`, pero no crea los usuarios
+- SQLite para desarrollo local.
+- PostgreSQL para producción.
 
-7. Ejecuta:
+### Herramientas y despliegue
 
-   powershell
-   python manage.py check
-   python manage.py runserver
-   
+- Git y GitHub.
+- Insomnia para pruebas de la API.
+- Render para el backend y PostgreSQL.
+- Vercel para el frontend.
 
-8. Visita http://127.0.0.1:8000/login/.
+## Arquitectura del proyecto
 
-## Usuarios de prueba
+```text
+cafeteria_fiores/
+├── backend/
+│   ├── cafeteria/
+│   ├── pedidos/
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── seed_rf01.py
+│   ├── build.sh
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vercel.json
+├── .gitignore
+├── README.md
+└── BITACORA_IA.md
+```
 
-Los siguientes usuarios se crean mediante `seed_rf01.py`:
+React realiza solicitudes HTTP a Django REST Framework
+mediante Axios. Django procesa las solicitudes, valida
+los datos y consulta la base de datos.
 
-| Usuario | Rol | Contraseña de prueba |
+La autenticación se realiza mediante tokens JWT.
+
+## Instalación local en Windows
+
+### 1. Clonar el repositorio
+
+```powershell
+git clone https://github.com/Woskrex/cafeteria_fiores.git
+cd cafeteria_fiores
+```
+
+### 2. Crear y activar el entorno virtual
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Instalar las dependencias del backend
+
+```powershell
+cd backend
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Si Psycopg presenta problemas de instalación en Windows,
+se puede utilizar SQLite e instalar las dependencias
+restantes sin Psycopg. Este paquete es necesario para
+la conexión con PostgreSQL en producción.
+
+### 4. Configurar las variables de entorno
+
+Crear el archivo .env:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configurar las siguientes variables:
+
+```dotenv
+SECRET_KEY=replace-with-your-secret-key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ALLOWED_ORIGINS=http://localhost:5173
+DEMO_PASSWORD=replace-with-your-demo-password
+```
+
+Reemplazar los valores de ejemplo por claves propias.
+
+DATABASE_URL es opcional en desarrollo local.
+Si no se configura, se utiliza SQLite.
+
+### 5. Ejecutar las migraciones
+
+```powershell
+python manage.py migrate
+```
+
+### 6. Crear los datos de prueba
+
+```powershell
+python seed_rf01.py
+```
+
+El script crea cuatro categorías, veinte productos
+y tres usuarios de demostración.
+
+Los productos y usuarios existentes conservan sus datos
+y contraseñas al ejecutar nuevamente el script.
+
+El script también genera el fixture
+pedidos/fixtures/datos_prueba.json.
+
+### 7. Iniciar Django
+
+```powershell
+python manage.py check
+python manage.py runserver
+```
+
+API local:
+
+http://127.0.0.1:8000/api/
+
+### 8. Iniciar React
+
+Abrir una segunda terminal desde la raíz del proyecto.
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend local:
+
+http://localhost:5173
+
+## Usuarios de demostración
+
+| Usuario | Rol |
+| --- | --- |
+| cliente1 | Cliente |
+| cliente2 | Cliente |
+| encargado | Encargado |
+
+La contraseña inicial se configura mediante la
+variable de entorno DEMO_PASSWORD.
+
+Las credenciales del sistema publicado se entregan
+al docente de manera privada.
+
+## Endpoints principales de la API
+
+| Método | Endpoint | Función |
 | --- | --- | --- |
-| encargado | Encargado (is_staff=True) | Prueba2026! |
-| cliente1| Cliente | `Prueba2026!` |
-| cliente2 | Cliente | `Prueba2026!` |
+| POST | /api/auth/login/ | Obtener tokens JWT |
+| POST | /api/auth/refresh/ | Renovar token de acceso |
+| GET | /api/me/ | Consultar usuario y rol |
+| GET | /api/categorias/ | Listar categorías |
+| POST | /api/categorias/ | Crear categoría |
+| PATCH | /api/categorias/{id}/ | Editar categoría |
+| DELETE | /api/categorias/{id}/ | Eliminar categoría |
+| GET | /api/productos/ | Listar productos |
+| POST | /api/productos/ | Crear producto |
+| PATCH | /api/productos/{id}/ | Editar producto |
+| DELETE | /api/productos/{id}/ | Eliminar producto |
+| GET | /api/pedidos/ | Consultar pedidos |
+| POST | /api/pedidos/ | Crear pedido |
+| POST | /api/pedidos/{id}/cancelar/ | Cancelar pedido |
+| POST | /api/pedidos/{id}/avanzar/ | Avanzar estado |
 
-Estas credenciales son únicamente para demostración local y deben cambiarse en cualquier despliegue real. Ejecutar nuevamente el script restablece las contraseñas de estos usuarios.
+Los endpoints protegidos requieren autenticación JWT.
 
-## Rutas principales implementadas
+La creación, edición y eliminación de productos y
+categorías está restringida al encargado.
 
-- /login/: iniciar sesión
-- /página de inicio
-- /catalogo/: catálogo de productos para clientes
-- /mis-pedidos/: historial de pedidos del cliente
-- /encargado/: panel del encargado
-- /encargado/pedidos/`: listado y filtro de pedidos del día
-- /admin/: Django Admin
+## Funcionalidades implementadas
 
-## Funcionalidades y estado
+### RF-01: Configuración de la API REST
 
-- RF-01 — Modelos y administración: modelos, relaciones, administrador y datos de prueba implementados.
-- RF-02 — Autenticación y roles: login, logout, acceso por roles y duración de sesión configurados.
-- RF-03 — Catálogo: búsqueda, filtro por categoría, precios en CLP e indicación de agotados implementados.
-- RF-04 — Gestión del catálogo sin IA: pendiente de desarrollo manual.
-- RF-05 — Carrito y confirmación sin IA: pendiente de desarrollo manual.
-- RF-06 — Seguimiento de pedidos: vistas de historial, cancelación y avance de estado implementadas; falta comprobar el flujo completo con pedidos reales una vez disponible RF-05.
+- Django REST Framework.
+- Configuración de CORS.
+- Variables de entorno.
+- Paginación de diez registros.
 
-Los RF-04 y RF-05 deben realizarse sin asistencia de IA según las reglas de la evaluación.
+### RF-02: Autenticación JWT
 
-## Uso de IA y commits
+- Inicio de sesión.
+- Tokens de acceso y renovación.
+- Identificación del usuario.
+- Control de acceso según roles.
 
-Consulta [BITACORA_IA.md](BITACORA_IA.md) para ver las consultas representativas, el código utilizado, las revisiones y los problemas reales encontrados. Los commits se registran por funcionalidad con etiquetas [IA] o [SIN-IA] conforme a las instrucciones de la evaluación.
+### RF-03: API del catálogo
 
-## Consideraciones
+- Gestión de productos y categorías.
+- Búsqueda por nombre y código.
+- Filtros por categoría y disponibilidad.
+- Validación de códigos, precios y stock.
+- Protección de registros relacionados.
 
-- No se incluye db.sqlite3 ni .env en Git; se generan o configuran localmente.
-- La creación de pedidos depende de completar RF-05.
-- Antes de utilizar la aplicación en un entorno real, se deben revisar contraseñas, permisos, configuración de producción y pruebas de reglas de negocio.
+### RF-04: API de pedidos
+
+- Creación de pedidos y cálculo de totales.
+- Validación de horarios de retiro.
+- Validación de cantidades y stock.
+- Transacciones atómicas.
+- Cancelación y recuperación de stock.
+- Control de acceso según usuario y rol.
+- Avance de estados del pedido.
+
+### RF-05: Autenticación y navegación en React
+
+- Inicio y cierre de sesión.
+- Contexto de autenticación.
+- Almacenamiento y renovación de tokens.
+- Rutas protegidas.
+- Navegación según el rol del usuario.
+
+### RF-06: Funcionalidades de React
+
+- Catálogo con búsqueda, filtros y paginación.
+- Carrito de compras.
+- Confirmación de pedidos.
+- Historial y cancelación de pedidos.
+- Gestión de productos para el encargado.
+- Gestión y filtrado de pedidos del día.
+- Avance de estados.
+
+### RF-07: Despliegue
+
+- Backend publicado en Render.
+- Frontend publicado en Vercel.
+- Base de datos PostgreSQL.
+- Comunicación mediante HTTPS.
+- Configuración de CORS.
+- Variables de entorno privadas.
+- Restricción del acceso externo a PostgreSQL.
+
+### RF-08: Defensa individual
+
+Pendiente de evaluación por el docente.
+
+## Pruebas realizadas
+
+Se realizaron pruebas mediante Insomnia y desde
+la interfaz de React, tanto en desarrollo local
+como en la aplicación publicada.
+
+Entre las pruebas realizadas se incluyen:
+
+- Autenticación correcta e incorrecta.
+- Acceso restringido según roles.
+- Consulta y paginación de productos.
+- Validación de stock y cantidades.
+- Validación de horarios de retiro.
+- Creación y cancelación de pedidos.
+- Recuperación de stock al cancelar.
+- Creación, edición y eliminación de productos.
+- Avance de estados de pedidos.
+- Protección de registros relacionados.
+- Reversión de operaciones ante errores.
+
+## Uso de inteligencia artificial
+
+Se utilizó ChatGPT como herramienta de asistencia
+durante el desarrollo, revisión, depuración y
+despliegue del proyecto.
+
+Los cambios se registraron mediante commits
+identificados con la etiqueta [IA].
+
+Las interacciones, errores detectados y correcciones
+se documentan en:
+
+[BITACORA_IA.md](BITACORA_IA.md)
+
+## Consideraciones de seguridad y alojamiento
+
+- El archivo .env no se incluye en GitHub.
+- La base de datos local no se incluye en GitHub.
+- Las claves de producción se configuran en Render.
+- DEBUG está desactivado en producción.
+- PostgreSQL utiliza la conexión interna de Render.
+- Las credenciales de demostración no deben utilizarse
+  en sistemas reales.
+- Los tokens JWT se almacenan en localStorage en
+  esta implementación académica.
+- El plan gratuito de Render puede suspender el
+  servidor durante períodos de inactividad.
+- La base de datos gratuita de Render tiene una
+  duración limitada de 30 días.
+- Antes de utilizar el sistema comercialmente,
+  se requiere una revisión adicional de seguridad.
+
+## Estado del proyecto
+
+Aplicación implementada y desplegada para
+demostración académica.
