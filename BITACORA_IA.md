@@ -130,7 +130,13 @@ Implementar un frontend independiente que consumiera la API de Django.
 
 Se comprobó el inicio y cierre de sesión, el acceso a rutas protegidas y la restricción de pantallas según el rol.
 
-La renovación automática del token quedó implementada, aunque no se realizó una prueba específica de expiración automática en producción.
+Se comprobó la renovación automática del token JWT
+en producción modificando el token de acceso desde
+Local Storage.
+
+La API respondió con un código 401 y la aplicación
+obtuvo automáticamente un nuevo token de acceso,
+manteniendo la sesión iniciada.
 
 ### RF-06 — Funcionalidades de React
 

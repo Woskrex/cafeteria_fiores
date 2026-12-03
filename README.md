@@ -113,6 +113,16 @@ se puede utilizar SQLite e instalar las dependencias
 restantes sin Psycopg. Este paquete es necesario para
 la conexión con PostgreSQL en producción.
 
+Como alternativa, ejecutar:
+
+```powershell
+Get-Content requirements.txt | Where-Object { $_ -notmatch '^psycopg' } | Set-Content requirements-local.txt
+python -m pip install -r requirements-local.txt
+```
+
+Esta alternativa permite utilizar SQLite en Windows
+sin instalar el controlador de PostgreSQL.
+
 ### 4. Configurar las variables de entorno
 
 Crear el archivo .env:
