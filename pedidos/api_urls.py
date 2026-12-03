@@ -6,11 +6,12 @@ from rest_framework_simplejwt.views import (
 from .api_views import me
 from django.urls import include
 from rest_framework.routers import DefaultRouter
-from .api_views import CategoriaViewSet, ProductoViewSet
+from .api_views import CategoriaViewSet, ProductoViewSet, PedidoViewSet
 
 router = DefaultRouter()
 router.register('categorias', CategoriaViewSet)
 router.register('productos', ProductoViewSet)
+router.register('pedidos', PedidoViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),
