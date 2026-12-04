@@ -10,7 +10,7 @@ const formularioInicial = {
     disponible: true
 };
 
-export default function GestionProductos() {
+export default function GestionProductos({ soloLectura = false }) {
     const [productos, setProductos] = useState([]);
     const [categorias, setCategorias] = useState([]);
     const [formulario, setFormulario] = useState(formularioInicial);
@@ -176,104 +176,106 @@ export default function GestionProductos() {
             {errorCampo('detail')}
             {errorCampo('non_field_errors')}
 
-            <form onSubmit={guardar} className="formulario">
-                <h2>
-                    {editando !== null
-                        ? 'Editar producto'
-                        : 'Crear producto'}
-                </h2>
+            {!soloLectura && (
+                <form onSubmit={guardar} className="formulario">
+                    <h2>
+                        {editando !== null
+                            ? 'Editar producto'
+                            : 'Crear producto'}
+                    </h2>
 
-                <label>Categoría</label>
-                <select
-                    name="categoria"
-                    value={formulario.categoria}
-                    onChange={cambiarCampo}
-                    required
-                >
-                    <option value="">Seleccionar categoría</option>
-
-                    {categorias.map(c => (
-                        <option key={c.id} value={c.id}>
-                            {c.nombre}
-                        </option>
-                    ))}
-                </select>
-
-                {errorCampo('categoria')}
-
-                <label>Código</label>
-                <input
-                    name="codigo"
-                    placeholder="CAF-000"
-                    value={formulario.codigo}
-                    onChange={cambiarCampo}
-                    required
-                />
-
-                {errorCampo('codigo')}
-
-                <label>Nombre</label>
-                <input
-                    name="nombre"
-                    value={formulario.nombre}
-                    onChange={cambiarCampo}
-                    required
-                />
-
-                {errorCampo('nombre')}
-
-                <label>Precio</label>
-                <input
-                    type="number"
-                    name="precio"
-                    value={formulario.precio}
-                    onChange={cambiarCampo}
-                    required
-                />
-
-                {errorCampo('precio')}
-
-                <label>Stock</label>
-                <input
-                    type="number"
-                    name="stock"
-                    value={formulario.stock}
-                    onChange={cambiarCampo}
-                    required
-                />
-
-                {errorCampo('stock')}
-
-                <label>
-                    <input
-                        type="checkbox"
-                        name="disponible"
-                        checked={formulario.disponible}
+                    <label>Categoría</label>
+                    <select
+                        name="categoria"
+                        value={formulario.categoria}
                         onChange={cambiarCampo}
+                        required
+                    >
+                        <option value="">Seleccionar categoría</option>
+
+                        {categorias.map(c => (
+                            <option key={c.id} value={c.id}>
+                                {c.nombre}
+                            </option>
+                        ))}
+                    </select>
+
+                    {errorCampo('categoria')}
+
+                    <label>Código</label>
+                    <input
+                        name="codigo"
+                        placeholder="CAF-000"
+                        value={formulario.codigo}
+                        onChange={cambiarCampo}
+                        required
                     />
-                    Disponible
-                </label>
 
-                {errorCampo('disponible')}
+                    {errorCampo('codigo')}
 
-                <div className="acciones">
-                    <button type="submit" disabled={guardando}>
-                        {guardando ? 'Procesando...' : 'Guardar producto'}
-                    </button>
+                    <label>Nombre</label>
+                    <input
+                        name="nombre"
+                        value={formulario.nombre}
+                        onChange={cambiarCampo}
+                        required
+                    />
 
-                    {editando !== null && (
-                        <button
-                            type="button"
-                            disabled={guardando}
-                            onClick={limpiar}
-                        >
-                            Cancelar edición
+                    {errorCampo('nombre')}
+
+                    <label>Precio</label>
+                    <input
+                        type="number"
+                        name="precio"
+                        value={formulario.precio}
+                        onChange={cambiarCampo}
+                        required
+                    />
+
+                    {errorCampo('precio')}
+
+                    <label>Stock</label>
+                    <input
+                        type="number"
+                        name="stock"
+                        value={formulario.stock}
+                        onChange={cambiarCampo}
+                        required
+                    />
+
+                    {errorCampo('stock')}
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="disponible"
+                            checked={formulario.disponible}
+                            onChange={cambiarCampo}
+                        />
+                        Disponible
+                    </label>
+
+                    {errorCampo('disponible')}
+
+                    <div className="acciones">
+                        <button type="submit" disabled={guardando}>
+                            {guardando ? 'Procesando...' : 'Guardar producto'}
                         </button>
-                    )}
-                </div>
-            </form>
 
-            <h2>Productos registrados</h2>
+                        {editando !== null && (
+                            <button
+                                type="button"
+                                disabled={guardando}
+                                onClick={limpiar}
+                            >
+                                Cancelar edición
+                            </button>
+                        )}
+                    </div>
+                </form>
+            )}
+
+            <h2>{soloLectura ? 'Productos disponibles' : 'Productos registrados'}</h2>
 
             {cargando ? (
                 <p>Cargando productos...</p>
@@ -287,7 +289,7 @@ export default function GestionProductos() {
                                 <th>Precio</th>
                                 <th>Stock</th>
                                 <th>Disponible</th>
-                                <th>Acciones</th>
+                                {!soloLectura && <th>Acciones</th>}
                             </tr>
                         </thead>
 
@@ -302,24 +304,26 @@ export default function GestionProductos() {
                                     <td>{p.stock}</td>
                                     <td>{p.disponible ? 'Sí' : 'No'}</td>
 
-                                    <td>
-                                        <div className="acciones">
-                                            <button
-                                                disabled={guardando}
-                                                onClick={() => editar(p)}
-                                            >
-                                                Editar
-                                            </button>
+                                    {!soloLectura && (
+                                        <td>
+                                            <div className="acciones">
+                                                <button
+                                                    disabled={guardando}
+                                                    onClick={() => editar(p)}
+                                                >
+                                                    Editar
+                                                </button>
 
-                                            <button
-                                                className="btn-peligro"
-                                                disabled={guardando}
-                                                onClick={() => eliminar(p.id)}
-                                            >
-                                                Eliminar
-                                            </button>
-                                        </div>
-                                    </td>
+                                                <button
+                                                    className="btn-peligro"
+                                                    disabled={guardando}
+                                                    onClick={() => eliminar(p.id)}
+                                                >
+                                                    Eliminar
+                                                </button>
+                                            </div>
+                                        </td>
+                                    )}
                                 </tr>
                             ))}
                         </tbody>

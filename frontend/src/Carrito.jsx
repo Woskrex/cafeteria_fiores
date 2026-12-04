@@ -131,7 +131,7 @@ export default function Carrito() {
                             id="hora"
                             type="time"
                             min="08:00"
-                            max="18:00"
+                            max="23:59"
                             value={hora}
                             onChange={e => setHora(e.target.value)}
                             required

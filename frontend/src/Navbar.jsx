@@ -39,6 +39,13 @@ export default function Navbar() {
                         <Link to="/encargado/pedidos">Pedidos</Link>
                     </>
                 )}
+
+                {usuario.rol === 'barista' && (
+                    <>
+                        <Link to="/barista">Productos</Link>
+                        <Link to="/barista/pedidos">Pedidos</Link>
+                    </>
+                )}
             </div>
 
             <div className="nav-usuario">

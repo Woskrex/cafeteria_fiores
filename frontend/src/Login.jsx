@@ -21,6 +21,8 @@ export default function Login() {
 
             if (usuario.rol === 'encargado') {
                 navigate('/encargado');
+            } else if (usuario.rol === 'barista') {
+                navigate('/barista');
             } else {
                 navigate('/catalogo');
             }

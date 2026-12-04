@@ -56,6 +56,18 @@ export default function App() {
                             </RutaProtegida>
                         } />
 
+                        <Route path="/barista" element={
+                            <RutaProtegida rol="barista">
+                                <GestionProductos soloLectura />
+                            </RutaProtegida>
+                        } />
+
+                        <Route path="/barista/pedidos" element={
+                            <RutaProtegida rol="barista">
+                                <GestionPedidos />
+                            </RutaProtegida>
+                        } />
+
                         <Route path="*" element={<Navigate to="/login" replace />} />
                     </Routes>
                 </CarritoProvider>
