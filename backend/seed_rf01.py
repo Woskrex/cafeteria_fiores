@@ -6,7 +6,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cafeteria.settings')
 django.setup()
 
 from pathlib import Path
-from django.contrib.auth.models import User, Permission
+from django.contrib.auth.models import Group, User, Permission
 from django.core.management import call_command
 from pedidos.models import Categoria, Producto
 
@@ -54,19 +54,26 @@ for i, (nombre, categoria, precio) in enumerate(productos, start=1):
         }
     )
 
-for nombre, encargado in [
-    ('encargado', True),
-    ('cliente1', False),
-    ('cliente2', False),
+for nombre, staff, grupo in [
+    ('encargado', True, None),
+    ('barista_prueba', True, 'barista'),
+    ('cliente1', False, None),
+    ('cliente2', False, None),
 ]:
     usuario, creado = User.objects.get_or_create(username=nombre)
 
     if creado:
-        usuario.is_staff = encargado
+        usuario.is_staff = staff
         usuario.set_password(os.environ['DEMO_PASSWORD'])
         usuario.save()
 
-    if encargado:
+    if grupo:
+        if not usuario.is_staff:
+            usuario.is_staff = True
+            usuario.save(update_fields=['is_staff'])
+        usuario.groups.add(Group.objects.get_or_create(name=grupo)[0])
+
+    if nombre == 'encargado':
         permisos = Permission.objects.filter(
             content_type__app_label='pedidos'
         )
@@ -83,4 +90,4 @@ with open('pedidos/fixtures/datos_prueba.json', 'w', encoding='utf-8') as archiv
         stdout=archivo
     )
 
-print('Datos creados: 4 categorías, 20 productos y 3 usuarios.')
+print('Datos creados: 4 categorías, 20 productos y 4 usuarios.')
