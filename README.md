@@ -199,9 +199,13 @@ http://localhost:5173
 | cliente1 | Cliente |
 | cliente2 | Cliente |
 | encargado | Encargado |
+| barista_prueba | Barista |
 
-La contraseña inicial se configura mediante la
-variable de entorno DEMO_PASSWORD.
+La contraseña inicial de estos usuarios se configura
+mediante la variable de entorno DEMO_PASSWORD.
+El barista es personal (`is_staff=True`) y pertenece
+al grupo de Django `barista`; puede consultar productos
+y gestionar pedidos del día, pero no modificar el catálogo.
 
 Las credenciales del sistema publicado se entregan
 al docente de manera privada.
@@ -229,7 +233,8 @@ al docente de manera privada.
 Los endpoints protegidos requieren autenticación JWT.
 
 La creación, edición y eliminación de productos y
-categorías está restringida al encargado.
+categorías está restringida al encargado. El barista
+puede consultar el catálogo y gestionar los pedidos del día.
 
 ## Funcionalidades implementadas
 
@@ -280,6 +285,7 @@ categorías está restringida al encargado.
 - Confirmación de pedidos.
 - Historial y cancelación de pedidos.
 - Gestión de productos para el encargado.
+- Consulta del catálogo y gestión de pedidos del día para baristas.
 - Gestión y filtrado de pedidos del día.
 - Avance de estados.
 
